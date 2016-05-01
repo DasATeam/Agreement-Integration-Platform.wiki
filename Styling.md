@@ -1,0 +1,39 @@
+# Overview
+In Agreement Integration Platform, we use [Bootstrap 3](http://getbootstrap.com/) grid system to help this application mobile friendly and faster development.
+
+## Application
+The application (when logged in) will always use header and footer to make it consistent.
+
+### header (app/views/layouts/application.html)
+
+    <nav class="navbar navbar-default">
+      <div class="container">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="#"><img class="vt-logo" src="<%= request.base_url + '/assets/veritrans.png' %>"> | Agreement Integration Platform</a>
+        </div>
+
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="/logout">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+It will look like this:
+
+
+### footer (app/views/layouts/application.html)
+
+    <footer class="footer">
+      <div class="container">
+        <p class="text-muted">Copyright &copy; 2016 The A Team.</p>
+      </div>
+    </footer>
+
+It will look like this:
