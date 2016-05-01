@@ -1,3 +1,5 @@
 [Home](https://github.com/DasATeam/Agreement-Integration-Platform/wiki)
 
-1. [Styling](https://github.com/DasATeam/Agreement-Integration-Platform/wiki/Styling)
+1. [Installation](https://github.com/DasATeam/Agreement-Integration-Platform/wiki/Installation)
+2. Code Convention
+3. [Styling](https://github.com/DasATeam/Agreement-Integration-Platform/wiki/Styling)
