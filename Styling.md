@@ -4,8 +4,9 @@ In Agreement Integration Platform, we use [Bootstrap 3](http://getbootstrap.com/
 ## Application
 The application (when logged in) will always use header and footer to make it consistent.
 
-### header (app/views/layouts/application.html)
+### Header (app/views/layouts/application.html)
 
+    ...
     <nav class="navbar navbar-default">
       <div class="container">
         <div class="navbar-header">
@@ -24,19 +25,23 @@ The application (when logged in) will always use header and footer to make it co
         </div>
       </div>
     </nav>
+    ...
 
 It will look like this:
 
-## yield (app/views/layouts/application.html)
+## Yield (app/views/layouts/application.html)
 
-yield is space where it will be append by your code (if you use application layout), we've added 25px vertical space on top and 100px on bottom to give space for your content.
+Yield is block where it will be append by your code (if you use application layout), we've added 25px vertical space on top and 100px on bottom to give space for your content.
 
+    ...
     <div class="vertical-space" style="height:25px;"></div>
-    <%= yield %>
+      <%= yield %>
     <div class="vertical-space" style="height:100px;"></div>
+    ...
 
-### footer (app/views/layouts/application.html)
+### Footer (app/views/layouts/application.html.erb)
 
+    ...
     <footer class="footer">
       <div class="container">
         <p class="text-muted">Copyright &copy; 2016 The A Team.</p>
@@ -67,3 +72,26 @@ Like bootstrap, for every beginning of the code you need to wrap it inside conta
     </div>
 
 # Layout structure
+
+## Headings
+
+Start your heading from `h3`. **It's important for the consistency**. Then increase step by step until `h6`
+
+## Grid system
+
+Like Bootstrap, to use grid system use `row` class first, then define the size you want. For further explanation refers to [Bootstrap grid documentation](http://getbootstrap.com/css/#grid)
+
+Example (app/views/agreement/info.html.erb)
+
+    <div class="container">
+      <h3>New Agreement - Success</h3>
+
+      <div class="row">
+        <div class="col-md-4">
+          <h4>PKS Number:</h4>
+        </div>
+        <div class="col-md-4">
+          <p><%= @agreement.pks_number %></p>
+        </div>
+      </div>
+    ...
