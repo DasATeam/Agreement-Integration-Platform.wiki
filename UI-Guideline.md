@@ -27,7 +27,7 @@ The application (when logged in) will always use header and footer to make it co
     </nav>
     ...
 
-## Yield (app/views/layouts/application.html.erb)
+### Yield (app/views/layouts/application.html.erb)
 
 Yield is block where it will be append by your code (if you use application layout), we've added 25px vertical space on top and 100px on bottom to give space for your content.
 
