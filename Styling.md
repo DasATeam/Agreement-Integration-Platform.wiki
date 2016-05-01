@@ -114,6 +114,7 @@ Use Ruby on Rails `form_for` to begin your form tag. For example:
 
     <%= form_for(:form) do |f| %>
       ...
+    <% end %>
 
 ### Input form
 
@@ -154,4 +155,11 @@ Add this class `.has-warning`, `.has-error`, or `.has-success` alongside the `.f
     ...
 
 ### Submit
+
+You can use variety of button classes in bootstrap (refer to [Bootstrap button documentation](http://getbootstrap.com/css/#buttons), just make sure you add `:class =>` in `f.submit`
+
+    <%= f.submit 'Upload', :class => 'btn btn-primary' %>
+
+## Tabs
+
 
