@@ -156,10 +156,20 @@ Add this class `.has-warning`, `.has-error`, or `.has-success` alongside the `.f
 
 ### Submit
 
-You can use variety of button classes in bootstrap (refer to [Bootstrap button documentation](http://getbootstrap.com/css/#buttons), just make sure you add `:class =>` in `f.submit`
+You can use variety of button classes in bootstrap (refer to [Bootstrap button documentation](http://getbootstrap.com/css/#buttons)), just make sure you add `:class =>` in `f.submit`
 
+    ...
     <%= f.submit 'Upload', :class => 'btn btn-primary' %>
+    ...
 
 ## Tabs
 
+Refer to [Bootstrap nav-tab documentation](http://getbootstrap.com/components/#nav-tabs) for basic styling and [Bootstrap javascript tab documentation](http://getbootstrap.com/javascript/#tabs) if you want to use toggable tabs. You can use tab in order to give view option for user. For example in merchant details:
 
+    ...
+    <ul class="nav nav-tabs">
+      <li class="active"><a data-toggle="tab" href="#summary">Summary</a></li>
+      <li><a data-toggle="tab" href="#channels">Channels</a></li>
+      <li><a data-toggle="tab" href="#tnc">Terms and Conditions</a></li>
+    </ul>
+    ...
