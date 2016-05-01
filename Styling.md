@@ -27,6 +27,13 @@ The application (when logged in) will always use header and footer to make it co
 
 It will look like this:
 
+## yield (app/views/layouts/application.html)
+
+yield is space where it will be append by your code (if you use application layout), we've added 25px vertical space on top and 100px on bottom to give space for your content.
+
+    <div class="vertical-space" style="height:25px;"></div>
+    <%= yield %>
+    <div class="vertical-space" style="height:100px;"></div>
 
 ### footer (app/views/layouts/application.html)
 
@@ -37,3 +44,18 @@ It will look like this:
     </footer>
 
 It will look like this:
+
+# Styling your page
+
+## First thing first
+
+In default, your page will always use `application.html` to wrap, so you don't need to add header and footer. Just focus on your content.
+
+### Use your own styling
+
+If you want to use your own header and footer, make sure in the end of your controller when you load the view, add `render :layout => false` in the end of the code
+
+    def index
+      ... 
+      render :layout => false
+    end
