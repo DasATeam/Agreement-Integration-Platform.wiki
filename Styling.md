@@ -75,7 +75,7 @@ Like bootstrap, for every beginning of the code you need to wrap it inside conta
 
 ## Headings
 
-Start your heading from `h3`. **It's important for the consistency**. Then increase step by step until `h6`
+Start your heading from `h3`, then increase step by step until `h6`. **It's important for the consistency**.
 
 Example (app/views/agreement/new.html.erb)
 
@@ -101,3 +101,29 @@ Example (app/views/agreement/info.html.erb)
         </div>
       </div>
     ...
+
+# Components
+
+## Form
+
+For styling form, we also refer to [Bootstrap form documentation](http://getbootstrap.com/css/#forms). But in order to work in Ruby on Rails you need to read this documentation
+
+### Form header
+
+Use Ruby on Rails `form_for` to begin your form tag. For example:
+
+    <%= form_for(:form) do |f| %>
+
+### Input form
+
+For every input form, make sure that you will add input label to the input form, then add them to class `form-group`. For example:
+
+    <div class="form-group">
+      <%= f.label(:name, "Merchant's Name:") %>
+      <%= f.text_field(:name, class: "form-control") %>
+    </div>
+
+As you can see, we use `f.label` because in the header we use `|f|` as the referrer to the `form_for`.
+
+Then in `f.text_field` we need to specify the `id`, and add `class: "form-control"` so it will use bootstrap styling.
+
