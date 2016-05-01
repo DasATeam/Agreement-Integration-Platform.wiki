@@ -45,13 +45,11 @@ yield is space where it will be append by your code (if you use application layo
 
 It will look like this:
 
-# Styling your page
-
-## First thing first
+# First thing first
 
 In default, your page will always use `application.html` to wrap, so you don't need to add header and footer. Just focus on your content.
 
-### Use your own styling
+## Use your own header and footer
 
 If you want to use your own header and footer, make sure in the end of your controller when you load the view, add `render :layout => false` in the end of the code
 
@@ -59,3 +57,13 @@ If you want to use your own header and footer, make sure in the end of your cont
       ... 
       render :layout => false
     end
+
+## The container
+
+Like bootstrap, for every beginning of the code you need to wrap it inside container. For most cases we use `container` class from the css
+
+    <div class="container">
+      ...
+    </div>
+
+# Layout structure
