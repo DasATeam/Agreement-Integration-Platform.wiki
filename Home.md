@@ -1,7 +1,9 @@
 # Welcome
 
-Welcome to the Agreement Integration Platform wiki, here you will find information regarding documentation for development in Agreement Integration Platform
+Welcome to the Agreement Integration Platform wiki, here you will find information regarding documentation for development in Agreement Integration Platform.
 
 ## Table of contents
 
+1. [Installation](https://github.com/DasATeam/Agreement-Integration-Platform/wiki/Installation)
+2. Code Convetion
 3. [Styling](https://github.com/DasATeam/Agreement-Integration-Platform/wiki/Styling)
