@@ -59,15 +59,15 @@ If you want to use your own header and footer, make sure in the end of your cont
       render :layout => false
     end
 
-## The container
+# Layout structure
+
+## Container
 
 Like bootstrap, for every beginning of the code you need to wrap it inside container. For most cases we use `.container` class from the css.
 
     <div class="container">
       ...
     </div>
-
-# Layout structure
 
 ## Headings
 
