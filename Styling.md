@@ -4,7 +4,7 @@ In Agreement Integration Platform, we use [Bootstrap 3](http://getbootstrap.com/
 ## Application
 The application (when logged in) will always use header and footer to make it consistent.
 
-### Header (app/views/layouts/application.html)
+### Header (app/views/layouts/application.html.erb)
 
     ...
     <nav class="navbar navbar-default">
@@ -29,7 +29,7 @@ The application (when logged in) will always use header and footer to make it co
 
 It will look like this:
 
-## Yield (app/views/layouts/application.html)
+## Yield (app/views/layouts/application.html.erb)
 
 Yield is block where it will be append by your code (if you use application layout), we've added 25px vertical space on top and 100px on bottom to give space for your content.
 
@@ -76,6 +76,12 @@ Like bootstrap, for every beginning of the code you need to wrap it inside conta
 ## Headings
 
 Start your heading from `h3`. **It's important for the consistency**. Then increase step by step until `h6`
+
+Example (app/views/agreement/new.html.erb)
+
+    <div class="container">
+      <h3>New Agreement</h3>
+    ...
 
 ## Grid system
 
