@@ -52,7 +52,7 @@ It will look like this:
 
 # First thing first
 
-In default, your page will always use `application.html` to wrap, so you don't need to add header and footer. Just focus on your content.
+In default, your page will always use `application.html.erb` to wrap your content, so you don't need to add header and footer. Just start code your content.
 
 ## Use your own header and footer
 
@@ -65,7 +65,7 @@ If you want to use your own header and footer, make sure in the end of your cont
 
 ## The container
 
-Like bootstrap, for every beginning of the code you need to wrap it inside container. For most cases we use `container` class from the css
+Like bootstrap, for every beginning of the code you need to wrap it inside container. For most cases we use `.container` class from the css.
 
     <div class="container">
       ...
@@ -85,7 +85,7 @@ Example (app/views/agreement/new.html.erb)
 
 ## Grid system
 
-Like Bootstrap, to use grid system use `row` class first, then define the size you want. For further explanation refers to [Bootstrap grid documentation](http://getbootstrap.com/css/#grid)
+Like Bootstrap, to use grid system use `.row` class first, then define the size you want. For further explanation refers to [Bootstrap grid documentation](http://getbootstrap.com/css/#grid)
 
 Example (app/views/agreement/info.html.erb)
 
@@ -113,17 +113,45 @@ For styling form, we also refer to [Bootstrap form documentation](http://getboot
 Use Ruby on Rails `form_for` to begin your form tag. For example:
 
     <%= form_for(:form) do |f| %>
+      ...
 
 ### Input form
 
-For every input form, make sure that you will add input label to the input form, then add them to class `form-group`. For example:
+For every input form, make sure that you will add input label to the input form, then add them to class `.form-group`. For example:
 
+    ...
     <div class="form-group">
       <%= f.label(:name, "Merchant's Name:") %>
       <%= f.text_field(:name, class: "form-control") %>
     </div>
+    ...
 
-As you can see, we use `f.label` because in the header we use `|f|` as the referrer to the `form_for`.
+As you can see, we use `f.label` because in the header we use `|f|` as the referrer to the `form_for`. Add the `:id` and label text after that (with "").
 
-Then in `f.text_field` we need to specify the `id`, and add `class: "form-control"` so it will use bootstrap styling.
+Then in `f.text_field` we need to specify the `:id`, and add `class: "form-control"` so it will use bootstrap styling.
+
+### Checkbox
+
+Make sure you will follow this proper style to produce perfectly styled code. Use `.checkbox` class to wrap a single checkbox. Then add `<label>`, inside label insert your `check_box_tag` with the `:id`. Then add your label text.
+
+    ...
+    <div class="checkbox">
+      <label>
+        <%= check_box_tag :has_agree %> I agree to the terms & conditions
+      </label>
+    </div>
+    ...
+
+### Validation states
+
+Add this class `.has-warning`, `.has-error`, or `.has-success` alongside the `.form-group` class.
+
+    ...
+    <div class="form-group has-error">
+      <%= f.label(:name, "Merchant's Name:") %>
+      <%= f.text_field(:name, class: "form-control") %>
+    </div>
+    ...
+
+### Submit
 
