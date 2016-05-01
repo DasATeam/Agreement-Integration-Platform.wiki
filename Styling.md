@@ -27,8 +27,6 @@ The application (when logged in) will always use header and footer to make it co
     </nav>
     ...
 
-It will look like this:
-
 ## Yield (app/views/layouts/application.html.erb)
 
 Yield is block where it will be append by your code (if you use application layout), we've added 25px vertical space on top and 100px on bottom to give space for your content.
@@ -47,8 +45,6 @@ Yield is block where it will be append by your code (if you use application layo
         <p class="text-muted">Copyright &copy; 2016 The A Team.</p>
       </div>
     </footer>
-
-It will look like this:
 
 # First thing first
 
@@ -79,6 +75,7 @@ Start your heading from `h3`, then increase step by step until `h6`. **It's impo
 
 Example (app/views/agreement/new.html.erb)
 
+    ...
     <div class="container">
       <h3>New Agreement</h3>
     ...
@@ -89,6 +86,7 @@ Like Bootstrap, to use grid system use `.row` class first, then define the size 
 
 Example (app/views/agreement/info.html.erb)
 
+    ...
     <div class="container">
       <h3>New Agreement - Success</h3>
 
@@ -131,6 +129,51 @@ As you can see, we use `f.label` because in the header we use `|f|` as the refer
 
 Then in `f.text_field` we need to specify the `:id`, and add `class: "form-control"` so it will use bootstrap styling.
 
+### Select
+
+For select, you need to add `f.label` to give label and `f.select` from Ruby on Rails. Don't forget to add `class: "form-control" in order to styled with Bootstrap.
+
+    ...
+    <div class="form-group">
+      <%= f.label(:ownership_type, "Ownership Type") %>
+      <%= f.select(:ownership_type, options_for_select([['Pemilik', 1], ['Perusahaan', 2], ['Partnership', 3]], 1), {}, class: "form-control") %>
+    </div>
+    ...
+
+### File upload
+
+We've modified some classes in Bootstrap in order to be used alongside `f.file_field`. Take a look to this code:
+
+    ...
+    <%= form_for :document do |f| %>
+      <div class="form-group">
+        <%= f.label(:document, d.document_type.name) %>
+        <% if d.path %>
+          <div class="row">
+            <div class="col-md-6">
+              <p><%= image_tag(d.path, class: "img-responsive") %></p>
+            </div>
+          </div>
+        <% else %>
+          <p>Belum ada file yang diupload</p>
+        <% end %>
+        <p id="label_<%= d.id.to_s%>"></p>
+        <%= f.label(d.id.to_s, "Choose File", class: "btn btn-default") %>
+        <%= f.file_field(d.id.to_s, {style: "display:none;", onchange: "$('#label_#{d.id.to_s}').html($(this).val());"}) %>
+
+        <%= f.submit 'Upload', :class => 'btn btn-primary' %>
+      </div>
+    <% end %>
+    ...
+
+First, use label to give information about file to upload.
+
+Then we will use `if` clause whenever a file already uploaded and show the file to the user using `image_tag` with `class: "img-responsive". Else, tell them there's no file uploaded yet.
+
+Then we will create file path text if a user already select a file. And use `f.label` as the button and hide `f.file_field`. Also we add `onchange` in `f.file_field` to add file path to the field specified before.
+
+Then add `f.submit` using `:class => 'btn btn-primary`
+
 ### Checkbox
 
 Make sure you will follow this proper style to produce perfectly styled code. Use `.checkbox` class to wrap a single checkbox. Then add `<label>`, inside label insert your `check_box_tag` with the `:id`. Then add your label text.
@@ -156,7 +199,7 @@ Add this class `.has-warning`, `.has-error`, or `.has-success` alongside the `.f
 
 ### Submit
 
-You can use variety of button classes in bootstrap (refer to [Bootstrap button documentation](http://getbootstrap.com/css/#buttons)), just make sure you add `:class =>` in `f.submit`
+For most cases, we use `.btn .btn-primary` as Submit button classes.
 
     ...
     <%= f.submit 'Upload', :class => 'btn btn-primary' %>
@@ -173,3 +216,17 @@ Refer to [Bootstrap nav-tab documentation](http://getbootstrap.com/components/#n
       <li><a data-toggle="tab" href="#tnc">Terms and Conditions</a></li>
     </ul>
     ...
+
+## Buttons
+
+You can use variety of button classes in bootstrap (refer to [Bootstrap button documentation](http://getbootstrap.com/css/#buttons)). For most cases we use default size buttons.
+
+## Vertical space
+
+In cases you need extra vertical spacing to give room for your content, you can add this block of code:
+
+    ...
+    <div class="vertical-space" style="height:15em;"></div>
+    ...
+
+You can change `height` value with proper units size (in `em` or `px`)
