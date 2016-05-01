@@ -2,4 +2,4 @@
 
 1. [Installation](https://github.com/DasATeam/Agreement-Integration-Platform/wiki/Installation)
 2. Code Convention
-3. [Styling](https://github.com/DasATeam/Agreement-Integration-Platform/wiki/Styling)
+3. [UI Guideline](https://github.com/DasATeam/Agreement-Integration-Platform/wiki/Styling)
